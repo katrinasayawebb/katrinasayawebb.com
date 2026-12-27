@@ -137,10 +137,10 @@ export const about = {
 
 export const photos = {
   hero: {
-    src: "/images/hero-blue-sky.jpg",
-    focus: "55% 20%", // keeps the face and the sky above it in every crop
-    alt: "Katrina Saya Webb outdoors against a blue sky",
-    label: "Hero portrait — outdoor, blue sky",
+    src: "/images/hero-armchair.jpg",
+    focus: "50% 24%", // keeps the face and the window light in every crop
+    alt: "Black-and-white portrait of Katrina Saya Webb in a dark suit, laughing, seated in a wooden armchair",
+    label: "Hero portrait",
   },
   aboutPreview: {
     src: "/images/about-bw.jpg",
