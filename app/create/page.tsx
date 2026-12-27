@@ -21,29 +21,31 @@ export default function CreatePage() {
         <section aria-labelledby="featured-title" className="mt-12 md:mt-12">
           <Container>
             <div className="border-t border-taupe pt-12">
-              <Link href={`/create/${featured.slug}`} className="group grid gap-10 lg:grid-cols-12 lg:items-end">
-                <PhotoSlot
-                  photo={featured.photo}
-                  className="aspect-[16/10] lg:order-2 lg:col-span-8"
-                  sizes="(min-width: 1024px) 62vw, 100vw"
-                />
+              {/* Photo and logo open the project page here; "Follow the project" goes to the brand's own site */}
+              <div className="grid gap-10 lg:grid-cols-12 lg:items-end">
+                <Link href={`/create/${featured.slug}`} className="block lg:order-2 lg:col-span-8" tabIndex={-1} aria-hidden="true">
+                  <PhotoSlot photo={featured.photo} className="aspect-[16/10]" sizes="(min-width: 1024px) 62vw, 100vw" />
+                </Link>
                 <div className="lg:order-1 lg:col-span-4 lg:pb-2">
-                  <h2
-                    id="featured-title"
-                    className="font-serif text-[2.75rem] leading-none decoration-1 underline-offset-[8px] group-hover:underline md:text-[3.5rem]"
-                  >
-                    {featured.logo ? (
-                      <Image src={featured.logo} alt={featured.title} width={1027} height={327} className="h-auto w-full max-w-[340px]" />
-                    ) : (
-                      featured.title
-                    )}
+                  <h2 id="featured-title" className="font-serif text-[2.75rem] leading-none md:text-[3.5rem]">
+                    <Link href={`/create/${featured.slug}`} className="decoration-1 underline-offset-[8px] hover:underline">
+                      {featured.logo ? (
+                        <Image src={featured.logo} alt={featured.title} width={1027} height={327} className="h-auto w-full max-w-[340px]" />
+                      ) : (
+                        featured.title
+                      )}
+                    </Link>
                   </h2>
                   <p className="mt-6 max-w-[36ch] text-[1rem] leading-relaxed text-espresso/85">{featured.summary}</p>
-                  <span className="caps mt-8 inline-flex items-center gap-2">
+                  <a
+                    href={featured.website || `/create/${featured.slug}`}
+                    {...(featured.website ? { target: "_blank", rel: "noopener" } : {})}
+                    className="group caps mt-8 inline-flex items-center gap-2"
+                  >
                     Follow the project <Arrow className="transition-transform duration-300 group-hover:translate-x-1" />
-                  </span>
+                  </a>
                 </div>
-              </Link>
+              </div>
             </div>
           </Container>
         </section>
